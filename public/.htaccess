@@ -36,3 +36,6 @@ RewriteRule ^ https://psicoinfantilcastellon.com%{REQUEST_URI} [R=301,L,NE]
         Header set Cache-Control "public, max-age=31536000, immutable" env=ASTRO_HASHED_ASSET
     </IfModule>
 </IfModule>
+
+# Página de error 404 personalizada
+ErrorDocument 404 /404.html

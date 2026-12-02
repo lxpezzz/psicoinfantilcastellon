@@ -8,7 +8,7 @@ interface Props {
 	title?: string;
 	seoTitle?: string;
 	description?: string;
-	canonical?: string;
+	canonical?: string | false;
 	image?: string | { src: string };
 	imageAlt?: string;
 	type?: "website" | "article";
@@ -36,10 +36,16 @@ const {
 	jsonLd,
 } = Astro.props;
 
-const canonicalURL = new URL(canonical, Astro.site);
-canonicalURL.pathname = `${canonicalURL.pathname.replace(/\/+$/, "")}/`;
-canonicalURL.search = "";
-canonicalURL.hash = "";
+const canonicalURL =
+	canonical === false
+		? null
+		: (() => {
+				const url = new URL(canonical, Astro.site);
+				url.pathname = `${url.pathname.replace(/\/+$/, "")}/`;
+				url.search = "";
+				url.hash = "";
+				return url;
+			})();
 const rawImagePath =
 	typeof image === "string" ? image : (image?.src ?? "/og/home.jpg");
 const imageURL = new URL(rawImagePath, Astro.site);
@@ -57,14 +63,14 @@ const imageURL = new URL(rawImagePath, Astro.site);
 		<meta name="description" content={description} />
 
 		<!-- Canonical -->
-		<link rel="canonical" href={canonicalURL} />
+		{canonicalURL && <link rel="canonical" href={canonicalURL} />}
 
 		<!-- Open Graph -->
 		<meta property="og:type" content={type} />
 		<meta property="og:locale" content="es_ES" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonicalURL} />
+		{canonicalURL && <meta property="og:url" content={canonicalURL} />}
 		<meta property="og:image" content={imageURL} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />

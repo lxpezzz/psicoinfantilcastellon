@@ -1,0 +1,284 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/layout/Header.astro";
+import MobileMenu from "../components/layout/MobileMenu.astro";
+import Footer from "../components/layout/Footer.astro";
+import BottomNav from "../components/layout/BottomNav.astro";
+import Button from "../components/ui/Button.astro";
+import { hasPublishedPosts } from "../data/blog";
+
+const showBlog = await hasPublishedPosts();
+---
+
+<Layout
+    seoTitle="Página no encontrada (404) | PsicoInfantil Castellón"
+    title="Página no encontrada | PsicoInfantil Castellón"
+    description="La página que buscas ha cambiado de dirección o ya no está disponible. Vuelve al inicio de PsicoInfantil Castellón para seguir navegando."
+    canonical={false}
+    robots="noindex, follow"
+>
+    <Header />
+    <MobileMenu />
+
+    <main id="contenido-principal" class="site-main error-main">
+        <section class="error-page" aria-labelledby="error-page-title">
+            <div class="section-container error-page__grid">
+                <div class="error-page__content">
+                    <p class="error-page__eyebrow">Error 404</p>
+                    <h1 id="error-page-title" class="error-page__title">
+                        Parece que nos hemos perdido.
+                    </h1>
+                    <p class="error-page__description">
+                        La página que estás buscando puede haber cambiado de
+                        dirección o ya no estar disponible. Puedes volver al
+                        inicio y seguir navegando.
+                    </p>
+
+                    <div class="error-page__actions">
+                        <Button
+                            href="/"
+                            variant="primary"
+                            size="md"
+                            class="error-page__cta"
+                        >
+                            <span>Volver al inicio</span>
+                            <span class="error-page__arrow" aria-hidden="true">→</span>
+                        </Button>
+
+                        <a href="/#servicios" class="error-page__secondary-link">
+                            Ver nuestros servicios
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="error-page__aside" aria-label="Accesos directos">
+                    <p class="error-page__aside-title">Accesos directos</p>
+                    <ul class="error-page__links">
+                        <li>
+                            <a href="/sobre-mi/" class="error-page__link">
+                                Sobre mí
+                            </a>
+                        </li>
+                        {showBlog && (
+                            <li>
+                                <a href="/blog/" class="error-page__link">
+                                    Blog de psicología infantil
+                                </a>
+                            </li>
+                        )}
+                        <li>
+                            <a href="/contacto/" class="error-page__link">
+                                Contacto y cita previa
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <Footer />
+    <BottomNav />
+</Layout>
+
+<style>
+    /* Base del bloque */
+    .error-main {
+        background: #faf9f5;
+    }
+
+    .error-page {
+        border-top: 1px solid rgba(23, 54, 97, 0.08);
+        padding-block: clamp(4.5rem, 11vw, 8.5rem);
+        min-height: calc(100svh - 88px - 280px);
+        display: flex;
+        align-items: center;
+    }
+
+    /* Elementos */
+    .error-page__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
+        align-items: end;
+        gap: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .error-page__content {
+        max-width: 660px;
+    }
+
+    .error-page__eyebrow {
+        margin: 0 0 1.25rem;
+        color: var(--color-primary);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .error-page__title {
+        margin: 0 0 1.35rem;
+        color: var(--color-primary-dark);
+        font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+        font-weight: 750;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+    }
+
+    .error-page__description {
+        margin: 0;
+        max-width: 50ch;
+        color: #506176;
+        font-size: clamp(1.02rem, 1.3vw, 1.15rem);
+        line-height: 1.72;
+        text-wrap: pretty;
+    }
+
+    .error-page__actions {
+        margin-top: 2.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.75rem;
+    }
+
+    .error-page__arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+    }
+
+    .error-page__secondary-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--color-primary-dark);
+        font-size: 0.98rem;
+        font-weight: 650;
+        text-decoration: underline;
+        text-decoration-color: rgba(36, 79, 158, 0.35);
+        text-underline-offset: 5px;
+        text-decoration-thickness: 1.5px;
+        transition:
+            color 0.2s ease,
+            text-decoration-color 0.2s ease;
+    }
+
+    .error-page__aside {
+        padding-left: clamp(1.5rem, 3vw, 2.5rem);
+        border-left: 1px solid rgba(23, 54, 97, 0.12);
+    }
+
+    .error-page__aside-title {
+        margin: 0 0 0.75rem;
+        color: #506176;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .error-page__links {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .error-page__link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--color-primary-dark);
+        font-size: 0.96rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    /* Estados */
+    .error-page :global(.error-page__cta:hover) .error-page__arrow {
+        transform: translateX(3px);
+    }
+
+    .error-page :global(.error-page__cta:focus-visible),
+    .error-page__secondary-link:focus-visible,
+    .error-page__link:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 4px;
+        border-radius: 6px;
+    }
+
+    .error-page__secondary-link:hover {
+        color: var(--color-primary);
+        text-decoration-color: var(--color-primary);
+    }
+
+    .error-page__link:hover {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .error-page {
+            min-height: auto;
+            padding-block: clamp(3.5rem, 9vw, 5.5rem);
+        }
+
+        .error-page__grid {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .error-page__aside {
+            padding-left: 0;
+            padding-top: 1.75rem;
+            border-left: 0;
+            border-top: 1px solid rgba(23, 54, 97, 0.1);
+        }
+
+        .error-page__links {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.25rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .error-page {
+            padding-block: 3rem 3.5rem;
+        }
+
+        .error-page__actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
+        }
+
+        .error-page :global(.error-page__cta) {
+            width: 100%;
+        }
+
+        .error-page__secondary-link {
+            justify-content: center;
+        }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .error-page__arrow,
+        .error-page__secondary-link,
+        .error-page__link,
+        .error-page :global(.error-page__cta) {
+            transition: none;
+        }
+
+        .error-page :global(.error-page__cta:hover),
+        .error-page :global(.error-page__cta:hover) .error-page__arrow {
+            transform: none;
+        }
+    }
+</style>

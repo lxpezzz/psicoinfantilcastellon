@@ -47,8 +47,17 @@ export default defineConfig({
       },
     },
     sitemap({
-      filter: (page) => !page.includes('/gracias/') && !page.includes('/ir-a-whatsapp/') &&
-        (new URL(page).pathname !== '/blog/' || hasPublishedBlogPosts),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return (
+          pathname !== '/404' &&
+          pathname !== '/404/' &&
+          pathname !== '/404.html' &&
+          !page.includes('/gracias/') &&
+          !page.includes('/ir-a-whatsapp/') &&
+          (pathname !== '/blog/' || hasPublishedBlogPosts)
+        );
+      },
     }),
   ],
   // Las redirecciones permanentes 301 se gestionan en public/.htaccess (emitido en dist/.htaccess)

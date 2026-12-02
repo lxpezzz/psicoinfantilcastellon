@@ -55,6 +55,8 @@ const jsonLd = {
                 ? { "@id": professional["@id"] }
                 : { "@type": "Person", name: post.data.author },
             publisher: { "@id": businessEntity["@id"] },
+            isPartOf: { "@id": `${blogUrl}#blog` },
+            inLanguage: "es-ES",
             image: imageUrl,
             url: articleUrl,
             mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
