@@ -25,8 +25,26 @@ const googleProfileUrl = "https://maps.google.com/?cid=4225123225601099366";
 // publishedDate admite fecha real cuando se verifique en la ficha de Google.
 const googleData: GoogleBusinessProfileData = {
     rating: 5,
-    totalReviews: 59,
+    totalReviews: 62,
     reviews: [
+        {
+            authorName: "Sonia Tena",
+            rating: 5,
+            text: "Estamos encantados con Ana, propicia un ambiente cómodo, amable y familiar, al mismo tiempo que es profesional y rigurosa. Destacamos su experiencia, intuición, empatía, disposición, rapidez y flexibilidad. Totalmente recomendable.",
+            reviewUrl: googleProfileUrl,
+        },
+        {
+            authorName: "Jordi Sales",
+            rating: 5,
+            text: "Fui a visitarla de forma preventiva para evitarle problemas a mi nene y me ayudo mucho explicandome lo que sienten los niños a esa edad y lo que necesitan de sus padres. Si en un futuro necesito ayuda con mi hijo volveré a pedirle consejo.",
+            reviewUrl: googleProfileUrl,
+        },
+        {
+            authorName: "Ana Vanesa Pérez Cebadera",
+            rating: 5,
+            text: "Quiero expresar mi agradecimiento y mi valoración más positiva por el maravilloso trabajo que realiza Ana con los niños que tienen dificultades en el aprendizaje. Ana es una mujer dulce, sincera, trabajadora y con un don especial para llegar al corazón de los niños. Tiene una capacidad increíble para sacar lo mejor de cada uno, para ver su potencial, sus capacidades y, sobre todo, para hacerles sentir que valen muchísimo. Su manera de acompañarlos, de motivarlos y de confiar en ellos hace que vuelvan a creer en sí mismos, que recuperen la ilusión por aprender y que se sientan capaces de conseguir aquello que muchas veces creen que no pueden. Siempre tiene una bonita sonrisa, una palabra amable y una paciencia infinita. No solo les ayuda a aprender, sino también a crecer como personitas, a confiar, a ser ellos mismos y a sentirse seguros.Con mis hijos ha conseguido algo muy especial: que vuelvan a confiar en que pueden, en que saben y en que son capaces. Y eso, para una madre, vale muchísimo. Gracias, Ana, por tu cariño, tu dedicación, tu esfuerzo y por mirar a cada niño con esos ojos que saben ver todo lo bueno que hay en ellos. Ojalá hubiera muchas personas como tú, porque dejas huella y haces la diferencia en sus vidas. ❤️",
+            reviewUrl: googleProfileUrl,
+        },
         {
             authorName: "Sandra Marco Campos",
             rating: 5,
@@ -118,7 +136,8 @@ const googleData: GoogleBusinessProfileData = {
             </h2>
 
             <p class="reviews__intro">
-                Experiencias reales de familias que han encontrado claridad, pautas y acompañamiento.
+                Experiencias reales de familias que han encontrado claridad,
+                pautas y acompañamiento.
             </p>
 
             <!-- Bloque compacto Google con Logotipo Oficial de Letras GRANDE y 5 estrellas grandes -->
@@ -147,22 +166,24 @@ const googleData: GoogleBusinessProfileData = {
 
                 <div class="reviews__stars-wrap">
                     <div class="reviews__stars" aria-hidden="true">
-                        {
-                            Array.from({ length: 5 }).map(() => (
-                                <Star
-                                    size={21}
-                                    fill="#FBBC05"
-                                    color="#FBBC05"
-                                    stroke-width={0}
-                                />
-                            ))
-                        }
+                        {Array.from({ length: 5 }).map(() => (
+                            <Star
+                                size={21}
+                                fill="#FBBC05"
+                                color="#FBBC05"
+                                stroke-width={0}
+                            />
+                        ))}
                     </div>
 
                     <span class="reviews__rating-text">
-                        <span id="google-badge-score"><strong id="google-rating">5</strong>/5</span>
+                        <span id="google-badge-score">
+                            <strong id="google-rating">5</strong>/5
+                        </span>
                         <span class="reviews__dot">.</span>
-                        <span id="google-badge-count"><span id="google-review-count">59</span> reseñas</span>
+                        <span id="google-badge-count">
+                            <span id="google-review-count">62</span> reseñas
+                        </span>
                     </span>
                 </div>
             </a>
@@ -198,100 +219,104 @@ const googleData: GoogleBusinessProfileData = {
                 aria-label="Reseñas de Google"
                 tabindex="0"
             >
-                {
-                    googleData.reviews.map((review: GoogleReview) => {
-                        const initial = review.authorName.trim().charAt(0) || "G";
-                        const isLong = review.text.length > 190;
+                {googleData.reviews.map((review: GoogleReview) => {
+                    const initial = review.authorName.trim().charAt(0) || "G";
+                    const isLong = review.text.length > 190;
 
-                        return (
-                            <article class="review-card">
-                                <!-- Cabecera de la card -->
-                                <div class="review-card__header">
-                                    <div class="review-card__author">
-                                        {review.authorPhoto ? (
-                                            <img
-                                                src={review.authorPhoto}
-                                                alt={review.authorName}
-                                                class="review-card__avatar-img"
-                                                width="44"
-                                                height="44"
-                                                loading="lazy"
-                                            />
-                                        ) : (
-                                            <div
-                                                class="review-card__avatar-placeholder"
-                                                aria-hidden="true"
-                                            >
-                                                <span>{initial}</span>
-                                            </div>
-                                        )}
-
-                                        <div class="review-card__meta">
-                                            <span class="review-card__name">
-                                                {review.authorName}
-                                            </span>
-                                            <span class="review-card__date">
-                                                {review.publishedDate ?? "Reseña en Google"}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Identificador Google en Card con la G oficial -->
-                                    <div
-                                        class="review-card__google-source"
-                                        title="Reseña verificada en Google"
-                                        aria-label="Origen Google"
-                                    >
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            width="18"
-                                            height="18"
+                    return (
+                        <article class="review-card">
+                            <!-- Cabecera de la card -->
+                            <div class="review-card__header">
+                                <div class="review-card__author">
+                                    {review.authorPhoto ? (
+                                        <img
+                                            src={review.authorPhoto}
+                                            alt={review.authorName}
+                                            class="review-card__avatar-img"
+                                            width="44"
+                                            height="44"
+                                            loading="lazy"
+                                        />
+                                    ) : (
+                                        <div
+                                            class="review-card__avatar-placeholder"
                                             aria-hidden="true"
                                         >
-                                            <use href="/icons/sprite.svg#icon-google"></use>
-                                        </svg>
+                                            <span>{initial}</span>
+                                        </div>
+                                    )}
+
+                                    <div class="review-card__meta">
+                                        <span class="review-card__name">
+                                            {review.authorName}
+                                        </span>
+                                        <span class="review-card__date">
+                                            {review.publishedDate ??
+                                                "Reseña en Google"}
+                                        </span>
                                     </div>
                                 </div>
 
-                                <!-- 5 Estrellas amarillas grandes -->
+                                <!-- Identificador Google en Card con la G oficial -->
                                 <div
-                                    class="review-card__stars"
-                                    aria-label={`${review.rating} estrellas`}
+                                    class="review-card__google-source"
+                                    title="Reseña verificada en Google"
+                                    aria-label="Origen Google"
                                 >
-                                    {Array.from({ length: review.rating }).map(() => (
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        width="18"
+                                        height="18"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="/icons/sprite.svg#icon-google"></use>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- 5 Estrellas amarillas grandes -->
+                            <div
+                                class="review-card__stars"
+                                aria-label={`${review.rating} estrellas`}
+                            >
+                                {Array.from({ length: review.rating }).map(
+                                    () => (
                                         <Star
                                             size={16}
                                             fill="#FBBC05"
                                             color="#FBBC05"
                                             stroke-width={0}
                                         />
-                                    ))}
-                                </div>
+                                    ),
+                                )}
+                            </div>
 
-                                <!-- Texto real de la reseña con soporte de expansión -->
-                                <div class="review-card__content">
-                                    <p
-                                        class:list={[
-                                            "review-card__text",
-                                            { "review-card__text--clamped": isLong },
-                                        ]}
+                            <!-- Texto real de la reseña con soporte de expansión -->
+                            <div class="review-card__content">
+                                <p
+                                    class:list={[
+                                        "review-card__text",
+                                        {
+                                            "review-card__text--clamped":
+                                                isLong,
+                                        },
+                                    ]}
+                                >
+                                    “{review.text}”
+                                </p>
+                                {isLong && (
+                                    <button
+                                        type="button"
+                                        class="review-card__read-more"
+                                        aria-expanded="false"
                                     >
-                                        “{review.text}”
-                                    </p>
-                                    {isLong && (
-                                        <button
-                                            type="button"
-                                            class="review-card__read-more"
-                                            aria-expanded="false"
-                                        >
-                                            Leer más
-                                        </button>
-                                    )}
-                                </div>
-                            </article>
-                        );
-                    })
-                }
+                                        Leer más
+                                    </button>
+                                )}
+                            </div>
+                        </article>
+                    );
+                })}
             </div>
         </div>
 
@@ -305,7 +330,12 @@ const googleData: GoogleBusinessProfileData = {
                 class="reviews__cta-btn"
             >
                 <span>Ver todas las reseñas en Google</span>
-                <ArrowRight size={17} stroke-width={2} aria-hidden="true" class="reviews__cta-arrow" />
+                <ArrowRight
+                    size={17}
+                    stroke-width={2}
+                    aria-hidden="true"
+                    class="reviews__cta-arrow"
+                />
             </a>
         </div>
     </div>
@@ -819,8 +849,12 @@ const googleData: GoogleBusinessProfileData = {
 <script>
     function initReviewsCarousel() {
         const track = document.getElementById("reviews-track");
-        const prevBtn = document.getElementById("reviews-prev") as HTMLButtonElement | null;
-        const nextBtn = document.getElementById("reviews-next") as HTMLButtonElement | null;
+        const prevBtn = document.getElementById(
+            "reviews-prev",
+        ) as HTMLButtonElement | null;
+        const nextBtn = document.getElementById(
+            "reviews-next",
+        ) as HTMLButtonElement | null;
 
         if (!track || !prevBtn || !nextBtn || track.dataset.initialized) return;
         track.dataset.initialized = "true";
@@ -836,14 +870,18 @@ const googleData: GoogleBusinessProfileData = {
 
         prevBtn.addEventListener("click", () => {
             if (!track) return;
-            const card = track.querySelector(".review-card") as HTMLElement | null;
+            const card = track.querySelector(
+                ".review-card",
+            ) as HTMLElement | null;
             const step = card ? card.offsetWidth + 24 : 320;
             track.scrollBy({ left: -step, behavior: "smooth" });
         });
 
         nextBtn.addEventListener("click", () => {
             if (!track) return;
-            const card = track.querySelector(".review-card") as HTMLElement | null;
+            const card = track.querySelector(
+                ".review-card",
+            ) as HTMLElement | null;
             const step = card ? card.offsetWidth + 24 : 320;
             track.scrollBy({ left: step, behavior: "smooth" });
         });
@@ -853,7 +891,9 @@ const googleData: GoogleBusinessProfileData = {
         updateButtons();
 
         // Control accesible para "Leer más"
-        const readMoreButtons = track.querySelectorAll(".review-card__read-more");
+        const readMoreButtons = track.querySelectorAll(
+            ".review-card__read-more",
+        );
         readMoreButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
                 const textEl = btn.previousElementSibling as HTMLElement | null;

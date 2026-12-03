@@ -24,6 +24,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const giftedService = services.find(
     (service) => service.id === "altas-capacidades",
@@ -249,6 +250,8 @@ const faqs: FAQItem[] = [
         faqs={faqs}
     />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="¿Sospechas que su ritmo es diferente? Hablemos."

@@ -1,4 +1,5 @@
 import { location } from "./location";
+import { professionalProfile } from "./professional";
 import { services } from "./services";
 import { siteUrl } from "./site.mjs";
 
@@ -13,19 +14,19 @@ export const brandName = "PsicoInfantil Castellón";
 export const professional = {
     "@type": "Person",
     "@id": `${homeUrl}#professional`,
-    name: "Ana Díaz Berbel",
-    url: new URL("/sobre-mi/", siteUrl).href,
+    name: professionalProfile.name,
+    url: new URL(professionalProfile.aboutHref, siteUrl).href,
     image: new URL("/og/sobre-mi.jpg", siteUrl).href,
-    jobTitle: "Psicóloga infantil y juvenil",
+    jobTitle: professionalProfile.jobTitle,
     worksFor: { "@id": businessId },
     identifier: {
         "@type": "PropertyValue",
-        name: "Número de colegiada (COP Comunitat Valenciana)",
-        value: "CV08027",
+        name: professionalProfile.collegeIdentifierName,
+        value: professionalProfile.collegeNumber,
     },
     memberOf: {
         "@type": "Organization",
-        name: "Col·legi Oficial de Psicologia de la Comunitat Valenciana",
+        name: professionalProfile.collegeName,
     },
     alumniOf: [
         {
@@ -119,7 +120,7 @@ export const serviceEntities = services.map((service) => {
         description: service.description.trim(),
         url,
         areaServed: serviceAreaServed,
-        provider: { "@id": businessId },
+        provider: [{ "@id": businessId }, { "@id": professional["@id"] }],
     };
 });
 
@@ -136,6 +137,7 @@ export const homeSchema = {
         },
         {
             ...businessEntity,
+            founder: { "@id": professional["@id"] },
             subjectOf: { "@id": websiteId },
             makesOffer: serviceEntities.map((service) => ({
                 "@type": "Offer",

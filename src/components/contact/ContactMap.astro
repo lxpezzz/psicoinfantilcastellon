@@ -9,6 +9,12 @@ import {
 } from "lucide-astro";
 import Button from "../ui/Button.astro";
 import { location } from "../../data/location";
+
+interface Props {
+    heading?: string;
+}
+
+const { heading = "¿Dónde está nuestra consulta?" } = Astro.props;
 ---
 
 <section
@@ -22,7 +28,7 @@ import { location } from "../../data/location";
                 id="map-heading"
                 class="text-[clamp(1.85rem,3.2vw,2.5rem)] font-[750] text-[var(--color-primary-dark)] tracking-[-0.03em] m-0 mb-4 [text-wrap:balance]"
             >
-                ¿Dónde está nuestra consulta?
+                {heading}
             </h2>
             <p
                 class="text-[1.02rem] leading-[1.68] text-[var(--color-text-soft)] m-0 [text-wrap:pretty]"

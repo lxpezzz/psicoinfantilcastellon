@@ -9,12 +9,11 @@ import GoogleRating from "../ui/GoogleRating.astro";
 
     <div class="hero__inner">
         <div class="hero__content">
-            <!-- Eyebrow: strictly one line across the top on mobile -->
-            <p class="hero__eyebrow">
+            <h1 class="hero__eyebrow">
                 Psicología infantil y adolescente en Castellón
-            </p>
+            </h1>
 
-            <!-- Compact Phone CTA (top-right corner on mobile, hidden on desktop) -->
+            <!-- Teléfono compacto solo visible en móvil -->
             <a
                 href="tel:+34614992148"
                 class="hero__compact-phone"
@@ -27,9 +26,9 @@ import GoogleRating from "../ui/GoogleRating.astro";
                 <span class="hero__compact-phone-num">614 99 21 48</span>
             </a>
 
-            <!-- Upper Zone: H1 positioned on the left, leaving the right side clear for the portrait in the background -->
+
             <div class="hero__heading-wrap">
-                <h1>
+                <p class="hero__title">
                     Entender qué le pasa es el primer paso para{" "}
                     <strong
                         class="relative inline-block z-0 bg-gradient-to-r from-[#244f9e] to-[#6f8fc7] bg-clip-text font-bold text-transparent"
@@ -39,15 +38,13 @@ import GoogleRating from "../ui/GoogleRating.astro";
                             class="absolute -bottom-1 left-0 -z-10 h-3 w-full rotate-[-1deg] rounded-full bg-[#DFA2AA]/30"
                             aria-hidden="true"></span>
                     </strong>.
-                </h1>
+                </p>
             </div>
 
-            <!-- Lower Zone in normal flow: starts clearly below H1 + portrait -->
+
             <div class="hero__lower">
                 <p class="hero__description">
-                    Evaluamos qué está ocurriendo para entender sus dificultades
-                    y darte una hoja de ruta clara para acompañarle en casa, en
-                    el colegio y en su día a día.
+                    Soy Ana Díaz Berbel, psicóloga infantil y juvenil en Castellón con más de 20 años de experiencia. Ayudo a niños, adolescentes y familias a comprender sus dificultades y encontrar pautas adaptadas a sus necesidades.
                 </p>
 
                 <div class="hero__actions">
@@ -61,10 +58,9 @@ import GoogleRating from "../ui/GoogleRating.astro";
                     </a>
                 </div>
 
-                <!-- Floating CTA on Desktop, hidden on mobile -->
+                <!-- Tarjeta de teléfono flotante solo en escritorio -->
                 <PhoneCTA class="hero__card-cta" />
 
-                <!-- Google Reviews Badge -->
                 <GoogleRating class="hero__reviews-badge" />
 
                 <p class="hero__trust">
@@ -86,12 +82,6 @@ import GoogleRating from "../ui/GoogleRating.astro";
 </section>
 
 <style>
-    /* ==========================================================================
-       Hero Section Base (Desktop)
-       - Minimum 780px on desktop
-       - Authentic room/office background with framed portrait on right wall
-       - Zero horizontal overflow
-       ========================================================================== */
     .hero {
         position: relative;
         min-height: 780px;
@@ -105,7 +95,6 @@ import GoogleRating from "../ui/GoogleRating.astro";
         box-sizing: border-box;
     }
 
-    /* 1. Single Dedicated Background Layer covering 100% of Hero */
     .hero__bg {
         position: absolute;
         inset: 0;
@@ -117,7 +106,6 @@ import GoogleRating from "../ui/GoogleRating.astro";
         pointer-events: none;
     }
 
-    /* 2. Readability Overlay Layer */
     .hero__overlay {
         position: absolute;
         inset: 0;
@@ -133,7 +121,6 @@ import GoogleRating from "../ui/GoogleRating.astro";
         );
     }
 
-    /* 3. Content Layer */
     .hero__inner {
         position: relative;
         z-index: 2;
@@ -154,7 +141,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
         box-sizing: border-box;
     }
 
-    /* Desktop reset for mobile-specific wrappers */
+    /* Reinicio en escritorio de contenedores usados en móvil */
     .hero__compact-phone {
         display: none;
     }
@@ -171,14 +158,13 @@ import GoogleRating from "../ui/GoogleRating.astro";
         margin: 0;
         padding-bottom: 1rem;
         color: var(--color-primary);
-        font-size: 0.82rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        line-height: 1.4;
+        font-size: clamp(1.25rem, 1.45vw, 1.375rem);
+        font-weight: 600;
+        letter-spacing: normal;
+        line-height: 1.35;
     }
 
-    .hero h1 {
+    .hero__title {
         margin: 0 0 1.4rem;
         font-size: clamp(2.6rem, 3.8vw, 4.1rem);
         line-height: 1.06;
@@ -239,7 +225,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
         transform: translateX(4px);
     }
 
-    /* Desktop positioning for PhoneCTA */
+    /* Posicionamiento en escritorio de PhoneCTA */
     :global(.hero__card-cta) {
         position: absolute !important;
         top: clamp(2rem, 3.5vw, 3rem) !important;
@@ -264,7 +250,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
         color: rgba(23, 54, 97, 0.3);
     }
 
-    /* Desktop positioning for GoogleRating */
+    /* Posicionamiento en escritorio de GoogleRating */
     :global(.hero__reviews-badge) {
         position: absolute !important;
         z-index: 4 !important;
@@ -277,9 +263,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
         transform: translateX(-50%) translateY(-2px) !important;
     }
 
-    /* ==========================================================================
-       Tablet Breakpoint (max-width: 1024px)
-       ========================================================================== */
+    /* Tablet */
     @media (max-width: 1024px) {
         .hero {
             min-height: 780px;
@@ -310,7 +294,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
             width: min(100%, 620px);
         }
 
-        .hero h1 {
+        .hero__title {
             font-size: clamp(2.2rem, 3.5vw, 3rem);
         }
 
@@ -326,16 +310,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
         }
     }
 
-    /* ==========================================================================
-       Mobile Breakpoint (max-width: 680px)
-       - Continuous canvas: single background covering 100% of the Hero
-       - Background position calibrated so portrait is clearly to the right of H1
-       - No separate card/image for the portrait
-       - H1 restricted to left half in normal flow
-       - Compact phone CTA in upper-right corner without overlapping face or text
-       - Lower functional zone starts cleanly below upper visual zone
-       - Zero horizontal overflow, optimized for 390px
-       ========================================================================== */
+    /* Móvil */
     @media (max-width: 680px) {
         .hero {
             min-height: auto;
@@ -349,7 +324,6 @@ import GoogleRating from "../ui/GoogleRating.astro";
             box-sizing: border-box;
         }
 
-        /* 1. Single Continuous Background Image for 100% of the Hero */
         .hero__bg {
             display: block;
             position: absolute;
@@ -358,12 +332,11 @@ import GoogleRating from "../ui/GoogleRating.astro";
             background-image: url("/images/hero-bg.webp");
             background-repeat: no-repeat;
             background-size: auto 500px;
-            /* Keep the portrait centred inside the 42% visual column. */
+            /* Centra el retrato dentro de la columna visual derecha (42 %). */
             background-position: 44% top;
             pointer-events: none;
         }
 
-        /* 2. Soft Localized Gradient: crisp readability on the left, clear view of Ana on the right */
         .hero__overlay {
             display: block;
             position: absolute;
@@ -371,7 +344,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
             z-index: 1;
             pointer-events: none;
             background:
-                /* Horizontal: readable text on the left, clear unobstructed view of the portrait on the right */
+                /* Degradado horizontal para legibilidad sin cubrir el retrato */
                 linear-gradient(
                     90deg,
                     rgba(247, 245, 240, 0.96) 0%,
@@ -380,7 +353,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
                     rgba(247, 245, 240, 0.12) 62%,
                     transparent 72%
                 ),
-                /* Vertical: soft fade down below the portrait frame into solid marfil */
+                /* Fundido vertical bajo el retrato hacia el fondo marfil */
                     linear-gradient(
                         180deg,
                         rgba(247, 245, 240, 0.15) 0%,
@@ -415,20 +388,18 @@ import GoogleRating from "../ui/GoogleRating.astro";
             flex-direction: column;
         }
 
-        /* Eyebrow: strictly ONE single line across the top */
         .hero__eyebrow {
-            font-size: clamp(0.64rem, 2.6vw, 0.72rem);
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            font-size: clamp(1rem, 4.1vw, 1.125rem);
+            font-weight: 600;
+            letter-spacing: normal;
             color: var(--color-primary);
-            margin: 0 0 0.9rem 0;
-            white-space: nowrap;
-            line-height: 1.2;
+            margin: 0 0 0.65rem 0;
+            padding-bottom: 0;
+            line-height: 1.3;
             max-width: 100%;
         }
 
-        /* Compact Phone CTA in Top-Right corner (above the portrait, no overlap with face or H1) */
+        /* Teléfono compacto sobre el retrato sin solapar el rostro ni el texto */
         .hero__compact-phone {
             position: absolute;
             top: 1.65rem;
@@ -482,7 +453,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
             letter-spacing: -0.01em;
         }
 
-        /* Upper Zone: real 58/42 grid, with the background portrait occupying the empty right track. */
+        /* Cuadrícula 58/42: reserva la columna derecha para el retrato del fondo */
         .hero__heading-wrap {
             width: 100%;
             max-width: none;
@@ -493,7 +464,7 @@ import GoogleRating from "../ui/GoogleRating.astro";
             margin-bottom: 0.95rem;
         }
 
-        .hero h1 {
+        .hero__title {
             grid-column: 1;
             min-width: 0;
             font-size: clamp(1.63rem, 6vw, 2rem);
@@ -504,7 +475,6 @@ import GoogleRating from "../ui/GoogleRating.astro";
             text-wrap: balance;
         }
 
-        /* Lower Functional Zone: In normal document flow, begins cleanly below the portrait */
         .hero__lower {
             display: flex;
             flex-direction: column;

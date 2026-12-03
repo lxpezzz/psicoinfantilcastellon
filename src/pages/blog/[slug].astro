@@ -10,6 +10,8 @@ import Header from "../../components/layout/Header.astro";
 import MobileMenu from "../../components/layout/MobileMenu.astro";
 import Footer from "../../components/layout/Footer.astro";
 import BottomNav from "../../components/layout/BottomNav.astro";
+import ProfessionalCredentials from "../../components/ui/ProfessionalCredentials.astro";
+import { professionalProfile } from "../../data/professional";
 import { ArrowLeft, Calendar, ChevronRight, User } from "lucide-astro";
 
 export async function getStaticPaths() {
@@ -126,15 +128,21 @@ const jsonLd = {
 
                     <!-- Meta datos: Autor y Fecha -->
                     <div class="mt-6 flex flex-wrap items-center gap-4 pt-5 border-t border-[rgba(23,54,97,0.08)] text-[0.88rem] text-[var(--color-text-soft)]">
-                        <div class="flex items-center gap-1.5 font-medium text-[var(--color-primary-dark)]">
-                            <User size={16} stroke-width={2} class="text-[var(--color-primary)]" aria-hidden="true" />
+                        <div class="flex flex-wrap items-center gap-1.5 font-medium text-[var(--color-primary-dark)]">
+                            <User size={16} stroke-width={2} class="text-[var(--color-primary)] shrink-0" aria-hidden="true" />
                             {isAnaAuthor ? (
-                                <a
-                                    href="/sobre-mi/"
-                                    class="transition-colors hover:text-[var(--color-primary)] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
-                                >
-                                    {post.data.author}
-                                </a>
+                                <>
+                                    <a
+                                        href={professionalProfile.aboutHref}
+                                        class="transition-colors hover:text-[var(--color-primary)] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
+                                    >
+                                        {post.data.author}
+                                    </a>
+                                    <span class="text-[var(--color-text-soft)]/50 select-none" aria-hidden="true">·</span>
+                                    <span class="font-normal text-[var(--color-text-soft)]">
+                                        {professionalProfile.jobTitle}
+                                    </span>
+                                </>
                             ) : (
                                 <span>{post.data.author}</span>
                             )}
@@ -167,6 +175,13 @@ const jsonLd = {
                 <div class="blog-content mx-auto max-w-[760px] text-[1.05rem] leading-[1.8] text-[var(--color-text)]">
                     <Content />
                 </div>
+
+                {isAnaAuthor && (
+                    <ProfessionalCredentials
+                        variant="compact"
+                        eyebrow="Sobre la autora"
+                    />
+                )}
 
                 <!-- Enlace de regreso al blog -->
                 <div class="mx-auto max-w-[760px] pt-4">

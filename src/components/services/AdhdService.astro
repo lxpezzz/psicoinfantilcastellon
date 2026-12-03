@@ -25,6 +25,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const adhdService = services.find((service) => service.id === "tdah");
 
@@ -71,7 +72,7 @@ const perspectives = [
     {
         number: "02",
         icon: Sliders,
-        title: "Entrenamiento en Funciones Ejecutivas",
+        title: "Planificación y funciones ejecutivas",
         text: "El acompañamiento aborda la planificación, la organización y el control de impulsos con objetivos ajustados a sus necesidades cotidianas.",
     },
     {
@@ -197,7 +198,8 @@ const faqs: FAQItem[] = [
     <!-- 1. ServiceIntro -->
     <ServiceIntro
         breadcrumbLabel={adhdService.shortTitle}
-        eyebrow={adhdService.title}
+        eyebrow="Evaluación y acompañamiento en TDAH en Castellón"
+        eyebrowAsH1
         title="Le cuesta mantener la atención, aunque quiera hacerlo bien"
         description="Las dificultades de atención e impulsividad no deben interpretarse automáticamente como falta de voluntad. En PsicoInfantil Castellón valoramos cómo afectan al aprendizaje y a la vida cotidiana para orientar el acompañamiento en organización, funciones ejecutivas y autorregulación."
         image={adhdService.heroImage}
@@ -245,6 +247,8 @@ const faqs: FAQItem[] = [
     <!-- 7. ServiceFAQ -->
     <ServiceFAQ title="Preguntas frecuentes sobre TDAH" faqs={faqs} />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="¿Sientes que el día a día se ha convertido en una batalla? Hablemos."

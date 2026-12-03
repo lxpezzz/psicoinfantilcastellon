@@ -22,6 +22,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const schoolService = services.find(
     (service) => service.id === "rendimiento-escolar",
@@ -189,7 +190,8 @@ const faqs: FAQItem[] = [
     <!-- 1. ServiceIntro -->
     <ServiceIntro
         breadcrumbLabel={schoolService.shortTitle}
-        eyebrow={schoolService.title}
+        eyebrow="Mejora del rendimiento escolar en Castellón"
+        eyebrowAsH1
         title="Cuando estudiar cuesta más de lo que debería"
         description="Hay niños y adolescentes que se esfuerzan, dedican muchas horas al estudio y aun así sienten que los resultados no reflejan todo ese esfuerzo. Antes de pedirles más, conviene entender qué está dificultando su aprendizaje."
         image={schoolService.heroImage}
@@ -237,6 +239,8 @@ const faqs: FAQItem[] = [
     <!-- 7. ServiceFAQ -->
     <ServiceFAQ title="Preguntas frecuentes" faqs={faqs} />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="Si estudiar se ha convertido en una lucha, empecemos por entender por qué."

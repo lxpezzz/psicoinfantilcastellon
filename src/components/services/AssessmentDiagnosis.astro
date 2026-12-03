@@ -24,6 +24,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const evalService = services.find(
     (service) => service.id === "evaluacion-diagnostico",
@@ -254,6 +255,8 @@ entenderle y acompañarle."
     <!-- 7. ServiceFAQ -->
     <ServiceFAQ title="Preguntas frecuentes sobre la evaluación" faqs={faqs} />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="Si necesitas salir de dudas de una vez por todas, hablemos."

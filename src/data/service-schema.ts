@@ -1,4 +1,9 @@
-import { businessEntity, homeUrl, serviceEntities } from "./home-schema";
+import {
+    businessEntity,
+    homeUrl,
+    professional,
+    serviceEntities,
+} from "./home-schema";
 import { services } from "./services";
 import { siteUrl } from "./site.mjs";
 
@@ -39,6 +44,14 @@ export function getServiceSchema(pathname: string) {
 
     return {
         "@context": "https://schema.org",
-        "@graph": [businessEntity, service, breadcrumbList],
+        "@graph": [
+            {
+                ...businessEntity,
+                founder: { "@id": professional["@id"] },
+            },
+            professional,
+            service,
+            breadcrumbList,
+        ],
     };
 }

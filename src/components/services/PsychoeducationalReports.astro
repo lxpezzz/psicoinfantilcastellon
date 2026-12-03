@@ -26,6 +26,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const reportService = services.find(
     (service) => service.id === "informes-psicopedagogicos",
@@ -254,6 +255,8 @@ const faqs: FAQItem[] = [
     <!-- 7. ServiceFAQ -->
     <ServiceFAQ title="Preguntas frecuentes sobre informes" faqs={faqs} />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="¿Necesitáis un informe técnico válido? Hablemos."

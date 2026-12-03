@@ -25,6 +25,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const parentService = services.find(
     (service) => service.id === "asesoramiento-padres",
@@ -216,7 +217,8 @@ const faqs: FAQItem[] = [
     <!-- 1. ServiceIntro -->
     <ServiceIntro
         breadcrumbLabel={parentService.shortTitle}
-        eyebrow={parentService.title}
+        eyebrow="Asesoramiento a padres en Castellón"
+        eyebrowAsH1
         title="Pautas claras y apoyo cercano para recuperar la calma y la armonía en casa"
         description="La crianza puede generar dudas, cansancio y desacuerdos. El asesoramiento a padres en Castellón ofrece un espacio para comprender las dificultades cotidianas y valorar pautas de acompañamiento ajustadas a la edad de vuestro hijo y a la realidad familiar."
         image={parentService.heroImage}
@@ -269,6 +271,8 @@ const faqs: FAQItem[] = [
         faqs={faqs}
     />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="¿Sientes que el día a día es una batalla constante? Hablemos."

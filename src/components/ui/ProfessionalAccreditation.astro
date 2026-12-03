@@ -2,7 +2,7 @@
 import accreditation from "../../images/about/CV08027.webp";
 
 interface Props {
-    size: "footer" | "about";
+    size: "footer" | "about" | "credentials" | "compact";
 }
 
 const { size } = Astro.props;
@@ -33,9 +33,27 @@ const { size } = Astro.props;
         width: 160px;
     }
 
+    .accreditation--credentials {
+        width: 124px;
+    }
+
+    .accreditation--compact {
+        width: 104px;
+    }
+
     @media (max-width: 1023px) {
         .accreditation--about {
             width: 144px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .accreditation--credentials {
+            width: 108px;
+        }
+
+        .accreditation--compact {
+            width: 96px;
         }
     }
 </style>

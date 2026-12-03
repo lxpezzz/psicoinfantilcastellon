@@ -26,6 +26,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const youthService = services.find(
     (service) => service.id === "psicologia-juvenil",
@@ -200,7 +201,8 @@ const faqs: FAQItem[] = [
     <!-- 1. ServiceIntro -->
     <ServiceIntro
         breadcrumbLabel={youthService.shortTitle}
-        eyebrow={youthService.title}
+        eyebrow="Psicología para adolescentes en Castellón"
+        eyebrowAsH1
         title="¿Sientes que ya no logras conectar con tu hijo o hija?"
         description="La adolescencia puede traer dificultades emocionales, conductuales, familiares o escolares. En PsicoInfantil Castellón ofrecemos acompañamiento para comprender lo que está ocurriendo, escuchar al adolescente y orientar los apoyos según sus necesidades."
         image={youthService.heroImage}
@@ -252,6 +254,8 @@ const faqs: FAQItem[] = [
         faqs={faqs}
     />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="¿Preparados para verle brillar de nuevo? Hablemos."

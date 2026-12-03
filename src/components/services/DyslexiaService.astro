@@ -24,6 +24,7 @@ import RelatedServices, {
 } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const dyslexiaService = services.find((service) => service.id === "dislexia");
 
@@ -196,7 +197,8 @@ const faqs: FAQItem[] = [
     <!-- 1. ServiceIntro -->
     <ServiceIntro
         breadcrumbLabel={dyslexiaService.shortTitle}
-        eyebrow={dyslexiaService.title}
+        eyebrow="Evaluación y acompañamiento en dislexia en Castellón"
+        eyebrowAsH1
         title="Cuando leer y escribir requiere un esfuerzo que empieza a preocuparos"
         description="La dislexia puede dificultar la lectura y la escritura sin que ello implique falta de inteligencia o de esfuerzo. En PsicoInfantil Castellón valoramos las dificultades y su impacto escolar para orientar una reeducación psicopedagógica ajustada a las necesidades de cada niño o adolescente."
         image={dyslexiaService.heroImage}
@@ -244,6 +246,8 @@ const faqs: FAQItem[] = [
     <!-- 7. ServiceFAQ -->
     <ServiceFAQ title="Preguntas frecuentes sobre dislexia" faqs={faqs} />
 
+
+    <ProfessionalCredentials />
     <!-- 8. ServiceCTA -->
     <ServiceCTA
         title="¿Sientes que su esfuerzo no se refleja en sus notas? Hablemos."

@@ -9,6 +9,7 @@ import ServiceAreas, { type AreaItem } from "./ServiceAreas.astro";
 import RelatedServices, { type RelatedArticleItem, type RelatedServiceItem } from "./RelatedServices.astro";
 import ServiceFAQ, { type FAQItem } from "./ServiceFAQ.astro";
 import ServiceCTA from "./ServiceCTA.astro";
+import ProfessionalCredentials from "../ui/ProfessionalCredentials.astro";
 
 const childhoodService = services.find(
     (service) => service.id === "emociones-habitos-infantiles",
@@ -157,7 +158,8 @@ const faqs: FAQItem[] = [
 <main id="contenido-principal" class="overflow-x-clip bg-[#f7f8f6] pt-[88px]">
     <ServiceIntro
         breadcrumbLabel={childhoodService.shortTitle}
-        eyebrow="PSICOLOGÍA INFANTIL · EMOCIONES Y HÁBITOS"
+        eyebrow="Psicología infantil: emociones y hábitos en Castellón"
+        eyebrowAsH1
         title="Cuando los miedos, las rabietas o el sueño empiezan a preocuparos"
         description={[
             "No todas las dificultades infantiles están relacionadas con el colegio o con un diagnóstico. Los miedos, las rabietas, los problemas de sueño o algunas dificultades en los hábitos cotidianos pueden generar preocupación en toda la familia.",
@@ -200,6 +202,8 @@ const faqs: FAQItem[] = [
 
     <ServiceFAQ title="Preguntas frecuentes sobre emociones y hábitos infantiles" faqs={faqs} />
 
+
+    <ProfessionalCredentials />
     <ServiceCTA
         title="¿Hay algo de su día a día que os preocupa?"
         description="Cuéntame brevemente qué está ocurriendo y valoraremos cuál puede ser el siguiente paso para vuestra familia."

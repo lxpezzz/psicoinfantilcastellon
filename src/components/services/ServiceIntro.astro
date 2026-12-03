@@ -11,6 +11,7 @@ export interface Props {
     parentBreadcrumbHref?: string;
     eyebrow: string;
     title: string;
+    eyebrowAsH1?: boolean;
     description: string | string[];
     ctaText?: string;
     image: ImageMetadata;
@@ -24,6 +25,7 @@ const {
     parentBreadcrumbHref = "/#servicios",
     eyebrow,
     title,
+    eyebrowAsH1 = false,
     description,
     ctaText = "Cuéntame tu caso",
     image,
@@ -85,22 +87,42 @@ const imageMaxWidth = Math.min(580, Math.round((image.width / image.height) * 46
         </nav>
 
         <!-- Eyebrow -->
-        <p
-            class="mb-3.5 text-[0.78rem] font-bold tracking-[0.14em] text-[var(--color-primary)] uppercase sm:mb-4 lg:mb-5"
-        >
-            {eyebrow}
-        </p>
+        {
+            eyebrowAsH1 ? (
+                <h1
+                    class="mb-3.5 text-[0.78rem] font-bold tracking-[0.14em] text-[var(--color-primary)] uppercase sm:mb-4 lg:mb-5"
+                >
+                    {eyebrow}
+                </h1>
+            ) : (
+                <p
+                    class="mb-3.5 text-[0.78rem] font-bold tracking-[0.14em] text-[var(--color-primary)] uppercase sm:mb-4 lg:mb-5"
+                >
+                    {eyebrow}
+                </p>
+            )
+        }
 
         <!-- Editorial Grid -->
         <div
             class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16"
         >
             <div class="lg:col-span-7 xl:col-span-7">
-                <h1
-                    class="m-0 text-[2.15rem] font-[750] leading-[1.12] tracking-[-0.035em] text-[var(--color-primary-dark)] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem] [text-wrap:balance]"
-                >
-                    {title}
-                </h1>
+                {
+                    eyebrowAsH1 ? (
+                        <p
+                            class="m-0 text-[2.15rem] font-[750] leading-[1.12] tracking-[-0.035em] text-[var(--color-primary-dark)] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem] [text-wrap:balance]"
+                        >
+                            {title}
+                        </p>
+                    ) : (
+                        <h1
+                            class="m-0 text-[2.15rem] font-[750] leading-[1.12] tracking-[-0.035em] text-[var(--color-primary-dark)] sm:text-[2.5rem] lg:text-[2.8rem] xl:text-[3rem] [text-wrap:balance]"
+                        >
+                            {title}
+                        </h1>
+                    )
+                }
 
                 {
                     (Array.isArray(description) ? description : [description]).map((paragraph) => (
